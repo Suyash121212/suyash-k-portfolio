@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import portraitAsset from "@/assets/elias-portrait.webp.asset.json";
+import portraitAsset from "@/assets/suyash-portrait.webp.asset.json";
 import Elias from "@/components/ui/elias-author-hero";
 import type { EliasProps } from "@/components/ui/elias-author-hero";
 
-const TITLE = "Elias Monroe — Author, Thinker, Researcher";
+const TITLE = "Suyash Kakade — Software Developer";
 const DESCRIPTION =
-  "Stories and ideas for a more thoughtful tomorrow. Elias Monroe writes about human behavior, modern work and a more intentional life.";
+  "Clean code and clear ideas for products people rely on. Suyash Kakade is a software developer building fast, reliable web products.";
 
 const ogImage = /^https:\/\//.test(portraitAsset.url)
   ? [
@@ -33,106 +33,107 @@ export const Route = createFileRoute("/")({
 
 const BOOKS: NonNullable<EliasProps["books"]> = [
   {
-    label: "The Latest Book",
-    title: "A More Intentional Life",
-    coverLines: ["A more", "inten-", "tional", "life"],
-    topics: ["Ideas", "Behavior", "Life"],
+    label: "The Latest Playbook",
+    title: "Ship Small, Ship Often",
+    coverLines: ["Ship", "small,", "ship", "often"],
+    topics: ["Delivery", "Testing", "Flow"],
     art: "sunrise",
     colors: { cover: "#f8dccb", type: "#171412", spine: "#ff9f80" },
     chapter: "Chapter one",
-    chapterTitle: "The quiet hours",
-    text: "The quiet hours are where we decide who we become. Not in the meetings we fill, but in the unclaimed minutes between them, when no one is asking anything of us at all.",
+    chapterTitle: "The smallest change",
+    text: "The safest release is the one you can explain in a sentence. Small changes are easy to review, easy to test and easy to undo, so they reach people sooner and break less.",
   },
   {
-    label: "Also by Elias",
-    title: "Deep Work, Light Life",
-    coverLines: ["Deep", "work,", "light", "life"],
-    topics: ["Work", "Focus", "Craft"],
+    label: "Also by Suyash",
+    title: "APIs That Age Well",
+    coverLines: ["APIs", "that", "age", "well"],
+    topics: ["Backend", "Design", "Scale"],
     art: "lamp",
     colors: { cover: "#d3e3d2", type: "#171412", spine: "#8fb59a" },
     chapter: "Chapter one",
-    chapterTitle: "Busy is not useful",
-    text: "Most of what fills a working day is motion, not progress. The work that matters rarely shouts; it waits for a quiet hour and a single, unbroken thought.",
+    chapterTitle: "Boring is a feature",
+    text: "A good interface is a promise you can keep for years. Name things plainly, return what was asked for, and change slowly; the teams building on top of you will thank you.",
   },
   {
-    label: "Also by Elias",
-    title: "Notes on Being Here",
-    coverLines: ["Notes", "on being", "here"],
-    topics: ["Attention", "Presence", "Habit"],
+    label: "Also by Suyash",
+    title: "Notes on Readable Code",
+    coverLines: ["Notes", "on read-", "able code"],
+    topics: ["Clarity", "Craft", "Review"],
     art: "path",
     colors: { cover: "#e2daf0", type: "#171412", spine: "#b4a6d8" },
     chapter: "Chapter one",
-    chapterTitle: "The long walk home",
-    text: "Attention is the rarest form of generosity. To give it, we have to put something down first: the phone, the plan, the small need to be somewhere else.",
+    chapterTitle: "Written for the next reader",
+    text: "Code is read far more often than it is written. The clever line saves a minute today and costs an hour later, so write the version a tired teammate can follow.",
   },
   {
-    label: "Also by Elias",
-    title: "Small Days, Long Life",
-    coverLines: ["Small", "days,", "long", "life"],
-    topics: ["Time", "Habit", "Meaning"],
+    label: "Also by Suyash",
+    title: "Fast by Default",
+    coverLines: ["Fast", "by", "default"],
+    topics: ["Speed", "Frontend", "Users"],
     art: "days",
     colors: { cover: "#d3e6f1", type: "#171412", spine: "#a3c8de" },
     chapter: "Chapter one",
-    chapterTitle: "One honest page",
-    text: "A life is made of ordinary days. Change what one of them holds, one honest page, one slow meal, one call returned, and the years begin to follow.",
+    chapterTitle: "Every millisecond is a choice",
+    text: "Speed is not a finishing touch; it is a habit. Measure first, send less, and do the slow work once, and a product feels quick long before anyone opens a profiler.",
   },
 ];
 
 function Index() {
   return (
     <Elias
-      brand={{ name: "Elias", href: "#top" }}
+      brand={{ name: "Suyash", href: "#top" }}
       navLinks={{
         left: [
           { label: "Home", href: "#top", active: true },
           { label: "About me", href: "#about" },
         ],
         right: [
-          { label: "Books", href: "#books" },
-          { label: "Journal", href: "#journal" },
+          { label: "Projects", href: "#projects" },
+          { label: "Blog", href: "#blog" },
         ],
       }}
       navCta={{ label: "Contact", href: "#contact" }}
-      navStatus={{ label: "Now writing", detail: "Book two" }}
-      name={{ first: "Elias", last: "Monroe" }}
+      navStatus={{ label: "Now building", detail: "Something new" }}
+      name={{ first: "Suyash", last: "Kakade" }}
+      nameScale={{ first: 0.685, last: 1 }}
       intro={{
-        roles: ["Author", "Thinker", "Researcher"],
-        headline: ["Stories and ideas", "for a more thoughtful", "tomorrow."],
+        roles: ["Developer", "Builder", "Engineer"],
+        headline: ["Clean code and clear", "ideas for products", "people rely on."],
         description:
-          "I write about human behavior, modern work, and the ideas that shape a better, more intentional life.",
+          "I design and build fast, reliable web applications, from the first sketch to the code that runs in production.",
       }}
       portrait={{
         src: portraitAsset.url,
         width: 1072,
         height: 1336,
-        alt: "Elias Monroe, in a dark coat and round glasses, looking up and away",
+        alt: "Suyash Kakade, in a dark blazer, white shirt and sunglasses",
       }}
       books={BOOKS}
       bookCard={{
-        href: "#books",
+        href: "#projects",
         open: "Open",
         close: "Close and show the next book",
         folio: "1",
       }}
       letter={{
-        eyebrow: "A letter to tomorrow",
+        eyebrow: "A commit to tomorrow",
         greeting: "Dear tomorrow,",
-        stamp: "Seal & send",
+        stamp: "Commit & push",
         postmark: "Tomorrow",
-        seal: "E",
-        sealing: "Sealed for tomorrow",
+        seal: "S",
+        sealing: "Shipped for tomorrow",
         messages: [
-          "I will put my phone in the drawer and finish one thing I care about.",
-          "I will take the long walk home and listen more than I speak.",
-          "I will write one honest page before I open my inbox.",
-          "I will say no to one meeting and yes to one quiet hour.",
+          "I will write the test before the fix and keep the change small.",
+          "I will read the error message twice before I search for it.",
+          "I will delete more code than I add and leave it clearer.",
+          "I will ship one thing that makes someone's day a little faster.",
         ],
-        counter: "Letter",
+        counter: "Commit",
       }}
       socialLinks={[
+        { label: "GitHub", href: "https://github.com" },
         { label: "LinkedIn", href: "https://www.linkedin.com" },
         { label: "Twitter", href: "https://x.com" },
-        { label: "Instagram", href: "https://www.instagram.com" },
       ]}
     />
   );

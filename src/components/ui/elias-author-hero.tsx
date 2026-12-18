@@ -14,7 +14,7 @@
  */
 
 import { createContext, Fragment, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
-import type { PointerEvent as ReactPointerEvent, SVGProps } from 'react'
+import type { CSSProperties, PointerEvent as ReactPointerEvent, SVGProps } from 'react'
 import { animate, AnimatePresence, domAnimation, LazyMotion, m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import type { MotionStyle, Transition } from 'motion/react'
 import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
@@ -131,6 +131,8 @@ export interface EliasProps {
   navStatus?: { label: string; detail: string }
   /** The two giant name lines: the first in the accent colour, the second in ink. Default: empty */
   name?: { first: string; last: string }
+  /** Scales each giant name line, for names wider or narrower than the original design's. Default: 1 and 1 */
+  nameScale?: { first: number; last: number }
   /** Roles, the hand-broken headline lines and the description under them. Default: empty */
   intro?: { roles: string[]; headline: string[]; description: string }
   /** The cut-out portrait (transparent, cropped at the waist); omit to render without one */
@@ -193,6 +195,7 @@ interface EliasContextValue {
   NAV_CTA: { label: string; href: string } | undefined
   NAV_STATUS: { label: string; detail: string }
   NAME: { first: string; last: string }
+  NAME_SCALE: { first: number; last: number }
   INTRO: { roles: string[]; headline: string[]; description: string }
   IMAGES: { portrait: { src: string; alt: string; width: number; height: number } | undefined }
   BOOKS: EliasBook[]
@@ -658,7 +661,7 @@ type InkSplashProps = { onOpen: () => void }
  */
 const InkSplash = ({ onOpen }: InkSplashProps) => {
   // Context
-  const { INTRO, NAME, SPLASH } = useElias()
+  const { INTRO, NAME, NAME_SCALE, SPLASH } = useElias()
 
   // States
   const [tracing, setTracing] = useState(false)
@@ -783,19 +786,19 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
 
           {/* Outlines come from the letters' silhouettes, so overlapping shapes inside a letter never show */}
           <g clipPath={`url(#${wipeId})`} filter='url(#ea-ink-outline)' textAnchor='middle'>
-            <text x={500} y={255} fontSize={300} letterSpacing='0.02em' fill='var(--color-ea-accent)'>
+            <text x={500} y={255} fontSize={300 * NAME_SCALE.first} letterSpacing='0.02em' fill='var(--color-ea-accent)'>
               {NAME.first.toUpperCase()}
             </text>
-            <text x={500} y={424} fontSize={196} letterSpacing='0.02em' fill='var(--color-ea-page)'>
+            <text x={500} y={424} fontSize={196 * NAME_SCALE.last} letterSpacing='0.02em' fill='var(--color-ea-page)'>
               {NAME.last.toUpperCase()}
             </text>
           </g>
 
           <g clipPath={`url(#${clipId})`} textAnchor='middle'>
-            <text x={500} y={255} fontSize={300} letterSpacing='0.02em' fill='var(--color-ea-accent)'>
+            <text x={500} y={255} fontSize={300 * NAME_SCALE.first} letterSpacing='0.02em' fill='var(--color-ea-accent)'>
               {NAME.first.toUpperCase()}
             </text>
-            <text x={500} y={424} fontSize={196} letterSpacing='0.02em' fill='var(--color-ea-page)'>
+            <text x={500} y={424} fontSize={196 * NAME_SCALE.last} letterSpacing='0.02em' fill='var(--color-ea-page)'>
               {NAME.last.toUpperCase()}
             </text>
           </g>
@@ -2304,13 +2307,13 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
  */
 
 .ea-name-first {
-  font-size: 27.4cqw;
+  font-size: calc(27.4cqw * var(--ea-first-scale, 1));
   margin-left: -0.039em;
 }
 
 .ea-name-last {
   align-self: flex-end;
-  font-size: 22.3cqw;
+  font-size: calc(22.3cqw * var(--ea-last-scale, 1));
   margin-right: -0.05em;
 }
 
@@ -2815,17 +2818,17 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 
   .ea-name-first {
-    top: calc(var(--ea-top) - 0.136em);
+    top: calc(var(--ea-top) + 220 * var(--ea-u) * (1 - var(--ea-first-scale, 1)) - 0.136em);
     left: -0.039em;
     margin: 0;
-    font-size: calc(302 * var(--ea-u));
+    font-size: calc(302 * var(--ea-u) * var(--ea-first-scale, 1));
   }
 
   .ea-name-last {
     top: calc(var(--ea-last-top) - 0.136em);
     right: -0.05em;
     margin: 0;
-    font-size: calc(225 * var(--ea-u));
+    font-size: calc(225 * var(--ea-u) * var(--ea-last-scale, 1));
   }
 
   .ea-figure::after {
@@ -3274,6 +3277,7 @@ const Elias = ({
   navCta,
   navStatus = { label: '', detail: '' },
   name = { first: '', last: '' },
+  nameScale = { first: 1, last: 1 },
   intro = { roles: [], headline: [], description: '' },
   portrait,
   books = [],
@@ -3291,6 +3295,7 @@ const Elias = ({
     NAV_CTA: navCta,
     NAV_STATUS: navStatus,
     NAME: name,
+    NAME_SCALE: nameScale,
     INTRO: intro,
     IMAGES: { portrait },
     BOOKS: books,
@@ -3314,7 +3319,7 @@ const Elias = ({
     <EliasContext.Provider value={value}>
       <LazyMotion features={domAnimation}>
         <style>{BLOCK_CSS}</style>
-        <main data-slot='elias' className={cn('bg-ea-page', className)} style={FILL}>
+        <main data-slot='elias' className={cn('bg-ea-page', className)} style={{ ...FILL, '--ea-first-scale': nameScale.first, '--ea-last-scale': nameScale.last } as CSSProperties}>
           <HeroSection />
         </main>
       </LazyMotion>
