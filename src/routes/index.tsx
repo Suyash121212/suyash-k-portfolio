@@ -92,7 +92,7 @@ function Index() {
           { label: "Blog", href: "#blog" },
         ],
       }}
-      navCta={{ label: "Contact", href: "#contact" }}
+      navCta={{ label: "Contact", href: "/contact" }}
       navStatus={{ label: "Now building", detail: "Something new" }}
       name={{ first: "Suyash", last: "Kakade" }}
       nameScale={{ first: 0.685, last: 1 }}
