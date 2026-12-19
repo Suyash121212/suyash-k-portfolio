@@ -1,0 +1,1 @@
+COMMENT ON TABLE public.contact_submissions IS 'DEPRECATED: unused, the contact page no longer has a form';
