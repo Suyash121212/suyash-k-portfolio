@@ -132,7 +132,7 @@ function Index() {
       }}
       socialLinks={[
         { label: "GitHub", href: "https://github.com" },
-        { label: "LinkedIn", href: "https://www.linkedin.com" },
+        { label: "LinkedIn", href: "https://www.linkedin.com/in/suyash-kakade" },
         { label: "Twitter", href: "https://x.com" },
       ]}
     />
