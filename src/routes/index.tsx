@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import portraitAsset from "@/assets/suyash-portrait.webp.asset.json";
+import { AboutSection } from "@/components/sections/about-section";
+import { ContactSection } from "@/components/sections/contact-section";
+import { ProjectsSection } from "@/components/sections/projects-section";
 import Elias from "@/components/ui/elias-author-hero";
 import type { EliasProps } from "@/components/ui/elias-author-hero";
 
@@ -80,61 +83,66 @@ const BOOKS: NonNullable<EliasProps["books"]> = [
 
 function Index() {
   return (
-    <Elias
-      brand={{ name: "Suyash", href: "#top" }}
-      navLinks={{
-        left: [
-          { label: "Home", href: "#top", active: true },
-          { label: "About me", href: "#about" },
-        ],
-        right: [
-          { label: "Projects", href: "#projects" },
-          { label: "Blog", href: "#blog" },
-        ],
-      }}
-      navCta={{ label: "Contact", href: "/contact" }}
-      navStatus={{ label: "Now building", detail: "Something new" }}
-      name={{ first: "Suyash", last: "Kakade" }}
-      nameScale={{ first: 0.685, last: 1 }}
-      intro={{
-        roles: ["Developer", "Builder", "Engineer"],
-        headline: ["Clean code and clear", "ideas for products", "people rely on."],
-        description:
-          "I design and build fast, reliable web applications, from the first sketch to the code that runs in production.",
-      }}
-      portrait={{
-        src: portraitAsset.url,
-        width: 1072,
-        height: 1336,
-        alt: "Suyash Kakade, in a dark blazer, white shirt and sunglasses",
-      }}
-      books={BOOKS}
-      bookCard={{
-        href: "#projects",
-        open: "Open",
-        close: "Close and show the next book",
-        folio: "1",
-      }}
-      letter={{
-        eyebrow: "A commit to tomorrow",
-        greeting: "Dear tomorrow,",
-        stamp: "Commit & push",
-        postmark: "Tomorrow",
-        seal: "S",
-        sealing: "Shipped for tomorrow",
-        messages: [
-          "I will write the test before the fix and keep the change small.",
-          "I will read the error message twice before I search for it.",
-          "I will delete more code than I add and leave it clearer.",
-          "I will ship one thing that makes someone's day a little faster.",
-        ],
-        counter: "Commit",
-      }}
-      socialLinks={[
-        { label: "GitHub", href: "https://github.com" },
-        { label: "LinkedIn", href: "https://www.linkedin.com/in/suyash-kakade" },
-        { label: "Twitter", href: "https://x.com" },
-      ]}
-    />
+    <div id="top" className="bg-ea-page font-ea-sans text-ea-ink">
+      <Elias
+        brand={{ name: "Suyash", href: "#top" }}
+        navLinks={{
+          left: [
+            { label: "Home", href: "#top", active: true },
+            { label: "About me", href: "#about" },
+          ],
+          right: [
+            { label: "Projects", href: "#projects" },
+            { label: "Blog", href: "#blog" },
+          ],
+        }}
+        navCta={{ label: "Contact", href: "#contact" }}
+        navStatus={{ label: "Now building", detail: "Something new" }}
+        name={{ first: "Suyash", last: "Kakade" }}
+        nameScale={{ first: 0.685, last: 1 }}
+        intro={{
+          roles: ["Developer", "Builder", "Engineer"],
+          headline: ["Clean code and clear", "ideas for products", "people rely on."],
+          description:
+            "I design and build fast, reliable web applications, from the first sketch to the code that runs in production.",
+        }}
+        portrait={{
+          src: portraitAsset.url,
+          width: 1072,
+          height: 1336,
+          alt: "Suyash Kakade, in a dark blazer, white shirt and sunglasses",
+        }}
+        books={BOOKS}
+        bookCard={{
+          href: "#projects",
+          open: "Open",
+          close: "Close and show the next book",
+          folio: "1",
+        }}
+        letter={{
+          eyebrow: "A commit to tomorrow",
+          greeting: "Dear tomorrow,",
+          stamp: "Commit & push",
+          postmark: "Tomorrow",
+          seal: "S",
+          sealing: "Shipped for tomorrow",
+          messages: [
+            "I will write the test before the fix and keep the change small.",
+            "I will read the error message twice before I search for it.",
+            "I will delete more code than I add and leave it clearer.",
+            "I will ship one thing that makes someone's day a little faster.",
+          ],
+          counter: "Commit",
+        }}
+        socialLinks={[
+          { label: "GitHub", href: "https://github.com" },
+          { label: "LinkedIn", href: "https://www.linkedin.com/in/suyash-kakade" },
+          { label: "Twitter", href: "https://x.com" },
+        ]}
+      />
+      <AboutSection />
+      <ProjectsSection />
+      <ContactSection />
+    </div>
   );
 }

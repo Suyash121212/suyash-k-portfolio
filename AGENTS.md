@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- The whole portfolio is one page: `src/routes/index.tsx` stacks the hero and the sections in `src/components/sections/` (ids `about`, `projects`, `contact`); other paths only redirect to their section. Why: the owner wants one scrolling page with scroll animations.
