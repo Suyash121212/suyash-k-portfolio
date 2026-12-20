@@ -15,7 +15,7 @@ export function AboutSection() {
         <SectionLabel className="text-ea-muted">About me</SectionLabel>
         <h2
           id="about-heading"
-          className="mt-4 font-ea-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.88] font-black tracking-[-0.05em] uppercase"
+          className="mt-4 font-ea-display text-[clamp(1.8rem,4vw,3.5rem)] leading-[0.88] font-black tracking-[-0.05em] uppercase"
         >
           {ABOUT.heading[0]}{" "}
           <span className="text-ea-accent">{ABOUT.heading[1]}</span>
@@ -25,7 +25,7 @@ export function AboutSection() {
       <div className="mt-14 grid gap-16 lg:mt-20 lg:grid-cols-2 lg:gap-24 items-start">
 
         {/* ── Left: bio ── */}
-        <Reveal className="space-y-6 text-lg leading-relaxed text-ea-muted sm:text-xl">
+        <Reveal className="space-y-4 text-base leading-relaxed text-ea-muted sm:text-lg">
           {ABOUT.paragraphs.map((p) => (
             <p key={p}>{p}</p>
           ))}
@@ -41,7 +41,7 @@ export function AboutSection() {
             <p className="font-ea-mono text-xs tracking-[0.1em] text-ea-muted uppercase">
               {graduation.year}
             </p>
-            <h3 className="font-ea-display text-3xl font-black tracking-[-0.03em] leading-tight sm:text-4xl text-ea-ink">
+            <h3 className="font-ea-display text-2xl font-black tracking-[-0.03em] leading-tight sm:text-3xl text-ea-ink">
               {graduation.institution}
             </h3>
             <p className="text-ea-accent font-medium">{graduation.degree}</p>

@@ -14,7 +14,7 @@ export function ProjectsSection() {
         <SectionLabel className="text-ea-muted ">Projects</SectionLabel>
         <h2
           id="projects-heading"
-          className="mt-6 font-ea-display text-[clamp(2rem,7vw,6rem)] leading-[0.86] font-black tracking-[-0.05em] uppercase"
+          className="mt-6 font-ea-display text-[clamp(1.8rem,4vw,3.5rem)] leading-[0.86] font-black tracking-[-0.05em] uppercase"
         >
           Things I&rsquo;ve <span className="text-ea-accent">built.</span>
         </h2>

@@ -125,7 +125,7 @@ export function ExpertiseSection() {
         <SectionLabel className="text-ea-muted">What I work with</SectionLabel>
         <h2
           id="expertise-heading"
-          className="mt-4 font-ea-display text-[clamp(2.1rem,7vw,6rem)] leading-[0.88] font-black tracking-[-0.05em] uppercase"
+          className="mt-4 font-ea-display text-[clamp(1.8rem,4vw,3.5rem)] leading-[0.88] font-black tracking-[-0.05em] uppercase"
         >
           My <span className="text-ea-accent">Expertise.</span>
         </h2>
@@ -133,7 +133,7 @@ export function ExpertiseSection() {
 
       {/* ── Intro line ── */}
       <Reveal delay={0.08}>
-        <p className="mt-6 max-w-2xl text-lg text-ea-muted leading-relaxed sm:text-xl">
+        <p className="mt-6 max-w-2xl text-base text-ea-muted leading-relaxed sm:text-lg">
           A full-stack toolkit built over real projects — from pixel-perfect interfaces to
           production-grade back ends and the infrastructure that keeps them running.
         </p>

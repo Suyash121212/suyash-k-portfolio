@@ -37,11 +37,11 @@ export function ContactSection() {
           <SectionLabel className="text-ea-page/60">Contact</SectionLabel>
           <h2
             id="contact-heading"
-            className="mt-6 font-ea-display text-[clamp(3.5rem,11vw,9rem)] leading-[0.86] font-black tracking-[-0.05em] uppercase"
+            className="mt-6 font-ea-display text-[clamp(2rem,5vw,4.5rem)] leading-[0.86] font-black tracking-[-0.05em] uppercase"
           >
             Let&rsquo;s <span className="text-ea-accent">talk.</span>
           </h2>
-          <p className="mt-8 max-w-md text-lg leading-relaxed text-ea-page/70">
+          <p className="mt-8 max-w-md text-base leading-relaxed text-ea-page/70">
             Have a project, a role or an idea in mind? Reach out to me directly.
           </p>
         </Reveal>
@@ -56,7 +56,7 @@ export function ContactSection() {
                 <a
                   href={row.href}
                   {...(row.external ? { target: "_blank", rel: "noreferrer" } : {})}
-                  className="mt-2 inline-block text-xl font-medium break-all underline-offset-4 transition-colors hover:text-ea-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ea-accent sm:text-2xl"
+                  className="mt-2 inline-block text-lg font-medium break-all underline-offset-4 transition-colors hover:text-ea-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ea-accent sm:text-xl"
                 >
                   {row.value}
                 </a>
