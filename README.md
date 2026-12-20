@@ -1,26 +1,34 @@
-# Suyash K Portfolio
+# Suyash Kakade — Portfolio
 
-Implement exactly the screenshot and nothing else
+Personal portfolio site built with TanStack Start, React, TypeScript and Tailwind CSS.
 
-This project was built with [Lovable](https://lovable.dev).
+**Live:** https://suyash-k-portfolio.vercel.app
 
-**Live app**: https://suyash-k-portfolio.lovable.app
+## Stack
 
-## Build with Lovable
+- [TanStack Start](https://tanstack.com/start) — full-stack React framework
+- [TanStack Router](https://tanstack.com/router) — file-based routing
+- [Tailwind CSS v4](https://tailwindcss.com) — styling
+- [Motion](https://motion.dev) — animations
+- [Vite](https://vitejs.dev) — dev server and build
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/73b9a0a5-c5ad-4671-b01a-fbcc2fe498d0).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Getting started
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+git clone https://github.com/suyash-kakade/portfolio.git
+cd suyash-k-portfolio
+bun install
+bun run dev
 ```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Scripts
+
+| Command | Description |
+|---|---|
+| `bun run dev` | Start dev server |
+| `bun run build` | Production build |
+| `bun run preview` | Preview production build |
+| `bun run lint` | Lint |
+| `bun run test` | Run tests |

@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import portraitAsset from "@/assets/suyash-portrait.webp.asset.json";
 import { AboutSection } from "@/components/sections/about-section";
 import { ContactSection } from "@/components/sections/contact-section";
+import { ExpertiseSection } from "@/components/sections/expertise-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
 import Elias from "@/components/ui/elias-author-hero";
 import type { EliasProps } from "@/components/ui/elias-author-hero";
@@ -96,7 +97,7 @@ function Index() {
         ],
         right: [
           { label: "Projects", href: "#projects" },
-          { label: "Blog", href: "#blog" },
+          { label: "Expertise", href: "#expertise" },
         ],
       }}
       navCta={{ label: "Contact", href: "#contact" }}
@@ -138,7 +139,7 @@ function Index() {
         counter: "Commit",
       }}
       socialLinks={[
-        { label: "GitHub", href: "https://github.com" },
+        { label: "GitHub", href: "https://github.com/Suyash121212" },
         { label: "LinkedIn", href: "https://www.linkedin.com/in/suyash-kakade" },
         { label: "Twitter", href: "https://x.com" },
       ]}
@@ -149,8 +150,9 @@ function Index() {
       <StackingSections
         panels={[
           { content: hero, className: "bg-ea-page" },
-          { id: "about", content: <AboutSection />, className: PANEL },
-          { id: "projects", content: <ProjectsSection />, className: PANEL },
+          { id: "about",     content: <AboutSection />,     className: PANEL },
+          { id: "expertise", content: <ExpertiseSection />, className: PANEL },
+          { id: "projects",  content: <ProjectsSection />,  className: PANEL },
           {
             id: "contact",
             content: <ContactSection />,
