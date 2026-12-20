@@ -6,7 +6,6 @@ import { SectionLabel } from "./section-label";
 export function AboutSection() {
   return (
     <section
-      id="about"
       aria-labelledby="about-heading"
       className="mx-auto w-full max-w-[1440px] px-4 py-24 sm:px-6 lg:px-10 lg:py-36"
     >
@@ -28,7 +27,9 @@ export function AboutSection() {
         </Reveal>
 
         <Reveal delay={0.1} className="rounded-3xl bg-ea-paper p-6 sm:p-10">
-          <p className="font-ea-mono text-xs tracking-[0.08em] text-ea-muted uppercase">What I do</p>
+          <p className="font-ea-mono text-xs tracking-[0.08em] text-ea-muted uppercase">
+            What I do
+          </p>
           <ul className="mt-4 divide-y divide-ea-ink/15">
             {ABOUT.focus.map((item) => (
               <li key={item.title} className="py-5 first:pt-0">

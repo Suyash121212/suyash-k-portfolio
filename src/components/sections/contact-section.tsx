@@ -31,7 +31,7 @@ function contactRows(): Row[] {
 export function ContactSection() {
   const rows = contactRows();
   return (
-    <footer id="contact" aria-labelledby="contact-heading" className="bg-ea-ink text-ea-page">
+    <footer aria-labelledby="contact-heading" className="bg-ea-ink text-ea-page">
       <div className="mx-auto grid w-full max-w-[1440px] gap-12 px-4 pt-24 pb-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20 lg:px-10 lg:pt-36">
         <Reveal>
           <SectionLabel className="text-ea-page/60">Contact</SectionLabel>
