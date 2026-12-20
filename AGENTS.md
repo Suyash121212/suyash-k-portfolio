@@ -30,4 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- The whole portfolio is one page: `src/routes/index.tsx` stacks the hero and the sections in `src/components/sections/` (ids `about`, `projects`, `contact`); other paths only redirect to their section. Why: the owner wants one scrolling page with scroll animations.
+- The whole portfolio is one page: `src/routes/index.tsx` passes the hero and the sections in `src/components/sections/` to `StackingSections` as panels (panel ids `about`, `projects`, `contact`), which pins each one while the next slides over it; other paths only redirect to their section. Why: the owner wants one scrolling page with scroll animations.
