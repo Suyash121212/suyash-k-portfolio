@@ -11,10 +11,10 @@ export function ProjectsSection() {
       className="mx-auto w-full max-w-[1440px] px-4 py-24 sm:px-6 lg:px-10 lg:py-36"
     >
       <Reveal>
-        <SectionLabel className="text-ea-muted">Projects</SectionLabel>
+        <SectionLabel className="text-ea-muted ">Projects</SectionLabel>
         <h2
           id="projects-heading"
-          className="mt-6 font-ea-display text-[clamp(3rem,9vw,8rem)] leading-[0.86] font-black tracking-[-0.05em] uppercase"
+          className="mt-6 font-ea-display text-[clamp(2rem,7vw,6rem)] leading-[0.86] font-black tracking-[-0.05em] uppercase"
         >
           Things I&rsquo;ve <span className="text-ea-accent">built.</span>
         </h2>

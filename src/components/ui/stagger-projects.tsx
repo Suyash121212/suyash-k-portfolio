@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Github } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -7,7 +7,9 @@ export type StaggerProject = {
   title: string;
   kind: string;
   year: string;
+  text: string;
   tags: string[];
+  github: string;
   /** Background class of the card while it is not in the centre. */
   tone: string;
 };
@@ -42,9 +44,13 @@ type ProjectCardProps = {
 function ProjectCard({ card, position, size, onMove }: ProjectCardProps) {
   const isCenter = position === 0;
   const odd = position % 2 !== 0;
+
   return (
     <div
-      onClick={() => onMove(position)}
+      onClick={(e) => {
+        if ((e.target as HTMLElement).closest("a")) return;
+        onMove(position);
+      }}
       data-center={isCenter}
       aria-hidden={!isCenter}
       className={cn(
@@ -60,6 +66,7 @@ function ProjectCard({ card, position, size, onMove }: ProjectCardProps) {
         transform: `translate(-50%, -50%) translateX(${(size / 1.5) * position}px) translateY(${isCenter ? -65 : odd ? 15 : -15}px) rotate(${isCenter ? 0 : odd ? 2.5 : -2.5}deg)`,
       }}
     >
+      {/* Corner fold decoration */}
       <span
         aria-hidden
         className={cn(
@@ -68,6 +75,8 @@ function ProjectCard({ card, position, size, onMove }: ProjectCardProps) {
         )}
         style={{ right: -2, top: CORNER - 2, width: Math.sqrt(2 * CORNER * CORNER), height: 2 }}
       />
+
+      {/* Top row: number + kind/year */}
       <div className="flex items-baseline justify-between pr-10 font-ea-mono text-xs tracking-[0.08em] uppercase">
         <span className={isCenter ? "text-ea-accent" : "text-ea-ink/60"}>
           {String(card.number).padStart(2, "0")}
@@ -76,15 +85,14 @@ function ProjectCard({ card, position, size, onMove }: ProjectCardProps) {
           {card.kind} · {card.year}
         </span>
       </div>
-      <h3 className="mt-8 font-ea-display text-4xl leading-[0.95] font-black tracking-[-0.04em] break-words uppercase sm:text-5xl">
-        {card.title}
-      </h3>
-      <ul className="mt-auto flex flex-wrap gap-2">
+
+      {/* Tags */}
+      <ul className="mt-4 flex flex-wrap gap-2">
         {card.tags.map((tag) => (
           <li
             key={tag}
             className={cn(
-              "rounded-full border px-3 py-1 font-ea-mono text-[0.7rem] tracking-[0.04em] uppercase",
+              "rounded-full border px-3 py-1 font-ea-mono text-xs tracking-[0.04em] uppercase",
               isCenter ? "border-ea-page/30" : "border-ea-ink/25",
             )}
           >
@@ -92,6 +100,42 @@ function ProjectCard({ card, position, size, onMove }: ProjectCardProps) {
           </li>
         ))}
       </ul>
+
+      {/* Title — smaller */}
+      <h3 className={cn(
+        "mt-4 font-ea-display font-black tracking-[-0.03em] leading-tight break-words uppercase",
+        "text-2xl sm:text-3xl",
+      )}>
+        {card.title}
+      </h3>
+
+      {/* Description */}
+      <p className={cn(
+        "mt-2 text-sm leading-relaxed line-clamp-3",
+        isCenter ? "text-ea-page/60" : "text-ea-ink/60",
+      )}>
+        {card.text}
+      </p>
+
+      {/* Bottom row: GitHub link pinned to bottom-right */}
+      <div className="mt-auto flex justify-end pt-4">
+        <a
+          href={card.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${card.title} on GitHub`}
+          onClick={(e) => e.stopPropagation()}
+          className={cn(
+            "flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-ea-mono text-xs tracking-[0.06em] uppercase transition-colors",
+            isCenter
+              ? "border-ea-page/30 text-ea-page/70 hover:border-ea-page hover:text-ea-page"
+              : "border-ea-ink/20 text-ea-ink/60 hover:border-ea-ink hover:text-ea-ink",
+          )}
+        >
+          <Github size={13} strokeWidth={1.8} />
+          GitHub
+        </a>
+      </div>
     </div>
   );
 }
@@ -111,7 +155,6 @@ export function StaggerProjects({ projects }: { projects: StaggerProject[] }) {
     for (let i = Math.abs(steps); i > 0; i--) {
       const item = steps > 0 ? list.shift() : list.pop();
       if (!item) return;
-      // A fresh key lets the card re-enter from the other side.
       const moved = { ...item, key: nextKey.current++ };
       if (steps > 0) list.push(moved);
       else list.unshift(moved);
